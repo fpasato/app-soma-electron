@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=
+    , initial-scale=1.0">
+    <title>Soma</title>
+
+    <style>
+        :root {
+            --primary-color: #6366f1;
+            --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-gradient);
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #333;
+        }
+
+        /* Container para agrupar os elementos */
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .input-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        input {
+            width: 80px;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            text-align: center;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.1s, background-color 0.3s;
+            width: 100%;
+        }
+
+        button:hover {
+            background-color: #4f46e5;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        span {
+            margin-top: 10px;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            background: #f0f0ff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            min-width: 100px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="input-group">
+            <input type="number" id="numero1" placeholder="0">
+            <span>+</span>
+            <input type="number" id="numero2" placeholder="0">
+        </div>
+        
+        <button id="btnCalcular">Somar</button>
+        
+        <div class="result-box">
+            <small>Resultado:</small>
+            <span id="resultado">0</span>
+        </div>
+    </div>
+
+    <script>
+
+        function calcularSoma() {
+            const num1 = parseFloat(document.getElementById('numero1').value);
+            const num2 = parseFloat(document.getElementById('numero2').value);
+            const resultado = num1 + num2;
+            document.getElementById('resultado').textContent = resultado;
+        }
+
+        document.getElementById('btnCalcular').addEventListener('click', calcularSoma);
+    </script>
+</body>
+
+</html>
+    
+   
